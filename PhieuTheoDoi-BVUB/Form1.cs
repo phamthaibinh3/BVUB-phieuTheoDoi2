@@ -1,10 +1,12 @@
 ﻿using BVUB_PhieuTheoDoi.DAO;
+using CrystalDecisions.CrystalReports.Engine;
+using CrystalDecisions.Shared;
 using PhieuTheoDoi_BVUB;
 using System;
 using System.Data;
 using System.Linq;
 using System.Windows.Forms;
-using CrystalDecisions.CrystalReports.Engine;
+using CrystalDecisions.Shared;
 
 namespace BVUB_PhieuTheoDoi
 {
@@ -373,70 +375,149 @@ ORDER BY P.MaBenhNhan, MS.ThoiGianTao DESC";
 
 
 
+        //private void btnReport_Click(object sender, EventArgs e)
+        //{
+        //    if (dgvTheoDoi.SelectedRows.Count == 0)
+        //    {
+        //        MessageBox.Show("Vui lòng chọn một phiếu theo dõi để xem báo cáo.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        //        return;
+        //    }
+
+        //    DataTable dtReportData = null;
+        //    int selectedSheetId = 0;
+
+        //    try
+        //    {
+        //        // 1. Lấy SheetID của hàng đang được chọn
+        //        object sheetIDValue = dgvTheoDoi.SelectedRows[0].Cells["SheetID"].Value;
+
+        //        if (sheetIDValue == null || sheetIDValue is DBNull)
+        //        {
+        //            MessageBox.Show("Không tìm thấy SheetID hợp lệ.", "Lỗi Dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //            return;
+        //        }
+
+        //        // Đảm bảo SheetID là số nguyên
+        //        if (int.TryParse(sheetIDValue.ToString(), out selectedSheetId) == false)
+        //        {
+        //            MessageBox.Show("SheetID không hợp lệ.", "Lỗi Dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //            return;
+        //        }
+
+        //        // 2. KẾT XUẤT NGUỒN DỮ LIỆU TỪ DATABASE
+        //        string query = $@"
+        //    SELECT p.*, m.*
+        //    FROM Patient p
+        //    LEFT JOIN MonitoringSheet m ON p.PatientID = m.PatientID
+        //    WHERE m.SheetID = {selectedSheetId}"; // Lọc dữ liệu theo SheetID
+
+        //        dtReportData = DataProvider.Instance.ExecuteQuery(query);
+
+        //        if (dtReportData == null || dtReportData.Rows.Count == 0)
+        //        {
+        //            MessageBox.Show("Không lấy được dữ liệu chi tiết cho phiếu theo dõi này.", "Lỗi Truy vấn", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //            return;
+        //        }
+
+        //        // 3. ỨNG DỤNG LOGIC BẠN GỬI VÀ KHẮC PHỤC LỖI CẤU HÌNH
+
+        //        // **KHẮC PHỤC LỖI TÊN CLASS: Dùng CrystalReport (KHÔNG có số 1)**
+        //        // Tên class Report của bạn trong Solution Explorer là CrystalReport.rpt
+        //        CrystalReport1 report = new CrystalReport1();
+
+        //        // Gán nguồn dữ liệu (DataTable)
+        //        report.SetDataSource(dtReportData);
+
+        //        // ✨ KHẮC PHỤC LỖI DATABASE LOGIN ✨
+        //        // Buộc Report chỉ sử dụng DataTable được gán, không tự kết nối lại DB
+
+        //        // MỞ FORM VÀ TRUYỀN REPORT ĐÃ CÓ DỮ LIỆU
+        //        // **KHẮC PHỤC LỖI HIỂN THỊ TRỐNG: Dùng Constructor có tham số**
+        //        fFormReport frmBaoCao = new fFormReport(report);
+        //        frmBaoCao.ShowDialog();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show($"Lỗi hiển thị báo cáo: {ex.Message}.\nLỗi thường do:\n1. Thiếu 3 References CrystalDecisions.\n2. Lỗi gán trường trong Report Designer.", "Lỗi Report", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //    }
+        //}
+
+        private void ExportReportToExcel(CrystalReport1 report)
+        {
+            // Cấu hình hộp thoại Save File để chọn nơi lưu và đặt tên file
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+            {
+                saveFileDialog.Filter = "Excel Files (*.xls)|*.xls"; // Chỉ cho phép lưu dạng .xls
+                saveFileDialog.FileName = "PhieuTheoDoi_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"); // Tên file mặc định
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        string filePath = saveFileDialog.FileName;
+
+                        // 1. Khởi tạo ExportOptions
+                        ExportOptions exportOptions = new ExportOptions();
+
+                        // 2. Cấu hình định dạng xuất (Excel)
+                        ExcelFormatOptions excelFormatOptions = new ExcelFormatOptions
+                        {
+                            // Tùy chọn: Đặt tiêu đề cột (tên trường) ở hàng đầu tiên
+                        };
+
+                        // 3. Cấu hình DiskFileDestinationOptions (Nơi lưu)
+                        DiskFileDestinationOptions diskOptions = new DiskFileDestinationOptions
+                        {
+                            DiskFileName = filePath
+                        };
+
+                        exportOptions.ExportFormatType = ExportFormatType.Excel;
+                        exportOptions.ExportDestinationType = ExportDestinationType.DiskFile;
+                        exportOptions.ExportFormatOptions = excelFormatOptions;
+                        exportOptions.DestinationOptions = diskOptions;
+
+                        // 4. Thực hiện lệnh xuất file
+                        report.Export(exportOptions);
+
+                        MessageBox.Show($"Đã xuất báo cáo thành công sang Excel tại: {filePath}", "Hoàn tất", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Lỗi xuất Excel: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+        }
+
         private void btnReport_Click(object sender, EventArgs e)
         {
-            if (dgvTheoDoi.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Vui lòng chọn một phiếu theo dõi để xem báo cáo.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
+            // ... (Code kiểm tra dgvTheoDoi.SelectedRows.Count)
 
             DataTable dtReportData = null;
             int selectedSheetId = 0;
 
             try
             {
-                // 1. Lấy SheetID của hàng đang được chọn
-                object sheetIDValue = dgvTheoDoi.SelectedRows[0].Cells["SheetID"].Value;
-
-                if (sheetIDValue == null || sheetIDValue is DBNull)
-                {
-                    MessageBox.Show("Không tìm thấy SheetID hợp lệ.", "Lỗi Dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // Đảm bảo SheetID là số nguyên
-                if (int.TryParse(sheetIDValue.ToString(), out selectedSheetId) == false)
-                {
-                    MessageBox.Show("SheetID không hợp lệ.", "Lỗi Dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
+                // 1. Lấy SheetID và kiểm tra tính hợp lệ
+                // ... (Code lấy SheetID và int.TryParse)
 
                 // 2. KẾT XUẤT NGUỒN DỮ LIỆU TỪ DATABASE
-                string query = $@"
-            SELECT p.*, m.*
-            FROM Patient p
-            LEFT JOIN MonitoringSheet m ON p.PatientID = m.PatientID
-            WHERE m.SheetID = {selectedSheetId}"; // Lọc dữ liệu theo SheetID
+                // ... (Code thực thi query và gán vào dtReportData)
 
-                dtReportData = DataProvider.Instance.ExecuteQuery(query);
-
-                if (dtReportData == null || dtReportData.Rows.Count == 0)
-                {
-                    MessageBox.Show("Không lấy được dữ liệu chi tiết cho phiếu theo dõi này.", "Lỗi Truy vấn", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                // 3. ỨNG DỤNG LOGIC BẠN GỬI VÀ KHẮC PHỤC LỖI CẤU HÌNH
-
-                // **KHẮC PHỤC LỖI TÊN CLASS: Dùng CrystalReport (KHÔNG có số 1)**
-                // Tên class Report của bạn trong Solution Explorer là CrystalReport.rpt
+                // 3. TẠO REPORT và GÁN DỮ LIỆU
                 CrystalReport1 report = new CrystalReport1();
-
-                // Gán nguồn dữ liệu (DataTable)
                 report.SetDataSource(dtReportData);
 
-                // ✨ KHẮC PHỤC LỖI DATABASE LOGIN ✨
-                // Buộc Report chỉ sử dụng DataTable được gán, không tự kết nối lại DB
+                // ✨ THAY THẾ LỆNH MỞ FORM BẰNG LỆNH EXPORT ✨
+                ExportReportToExcel(report); // Gọi hàm xuất Excel
 
-                // MỞ FORM VÀ TRUYỀN REPORT ĐÃ CÓ DỮ LIỆU
-                // **KHẮC PHỤC LỖI HIỂN THỊ TRỐNG: Dùng Constructor có tham số**
-                fFormReport frmBaoCao = new fFormReport(report);
-                frmBaoCao.ShowDialog();
+                // Bỏ các dòng mở Form fFormReport cũ:
+                // fFormReport frmBaoCao = new fFormReport(report); 
+                // frmBaoCao.ShowDialog();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Lỗi hiển thị báo cáo: {ex.Message}.\nLỗi thường do:\n1. Thiếu 3 References CrystalDecisions.\n2. Lỗi gán trường trong Report Designer.", "Lỗi Report", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                // ... (Thông báo lỗi)
             }
         }
     }
