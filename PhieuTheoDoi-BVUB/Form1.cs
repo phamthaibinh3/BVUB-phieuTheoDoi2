@@ -442,6 +442,49 @@ ORDER BY P.MaBenhNhan, MS.ThoiGianTao DESC";
         //    }
         //}
 
+        private void ExportReportToPDF(CrystalReport1 report)
+        {
+            // Cấu hình hộp thoại Save File để chọn nơi lưu và đặt tên file
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+            {
+                // 🚨 THAY ĐỔI 1: Thay đổi filter sang PDF
+                saveFileDialog.Filter = "PDF Files (*.pdf)|*.pdf";
+                saveFileDialog.FileName = "PhieuTheoDoi_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"); // Tên file mặc định
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    try
+                    {
+                        string filePath = saveFileDialog.FileName;
+
+                        ExportOptions exportOptions = new ExportOptions();
+
+                        // 🚨 THAY ĐỔI 2: Thay đổi ExportFormatType sang PDF
+                        exportOptions.ExportFormatType = ExportFormatType.PortableDocFormat; // Sử dụng định dạng PDF
+                        exportOptions.ExportDestinationType = ExportDestinationType.DiskFile;
+
+                        // Cấu hình DiskFileDestinationOptions (Nơi lưu)
+                        DiskFileDestinationOptions diskOptions = new DiskFileDestinationOptions
+                        {
+                            DiskFileName = filePath
+                        };
+                        exportOptions.DestinationOptions = diskOptions;
+
+                        // (Không cần ExcelFormatOptions hay PDFFormatOptions đơn giản ở đây)
+
+                        // 4. Thực hiện lệnh xuất file
+                        report.Export(exportOptions);
+
+                        MessageBox.Show($"Đã xuất báo cáo thành công sang PDF tại: {filePath}", "Hoàn tất", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show($"Lỗi xuất PDF: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+        }
+
         private void ExportReportToExcel(CrystalReport1 report)
         {
             // Cấu hình hộp thoại Save File để chọn nơi lưu và đặt tên file
@@ -462,7 +505,7 @@ ORDER BY P.MaBenhNhan, MS.ThoiGianTao DESC";
                         // 2. Cấu hình định dạng xuất (Excel)
                         ExcelFormatOptions excelFormatOptions = new ExcelFormatOptions
                         {
-                            // Tùy chọn: Đặt tiêu đề cột (tên trường) ở hàng đầu tiên
+                            // Tùy chọn: Bạn có thể thêm các tùy chọn khác nếu cần
                         };
 
                         // 3. Cấu hình DiskFileDestinationOptions (Nơi lưu)
@@ -491,33 +534,61 @@ ORDER BY P.MaBenhNhan, MS.ThoiGianTao DESC";
 
         private void btnReport_Click(object sender, EventArgs e)
         {
-            // ... (Code kiểm tra dgvTheoDoi.SelectedRows.Count)
+            // 1. Kiểm tra xem có hàng nào được chọn không
+            if (dgvTheoDoi.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Vui lòng chọn một phiếu theo dõi để xuất báo cáo.", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             DataTable dtReportData = null;
             int selectedSheetId = 0;
 
             try
             {
-                // 1. Lấy SheetID và kiểm tra tính hợp lệ
-                // ... (Code lấy SheetID và int.TryParse)
+                // Lấy SheetID của hàng đang được chọn
+                object sheetIDValue = dgvTheoDoi.SelectedRows[0].Cells["SheetID"].Value;
+
+                if (sheetIDValue == null || sheetIDValue is DBNull)
+                {
+                    MessageBox.Show("Không tìm thấy SheetID hợp lệ.", "Lỗi Dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // Đảm bảo SheetID là số nguyên
+                if (int.TryParse(sheetIDValue.ToString(), out selectedSheetId) == false)
+                {
+                    MessageBox.Show("SheetID không hợp lệ.", "Lỗi Dữ liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
                 // 2. KẾT XUẤT NGUỒN DỮ LIỆU TỪ DATABASE
-                // ... (Code thực thi query và gán vào dtReportData)
+                // Truy vấn lấy dữ liệu của phiếu theo dõi đã chọn (dùng SheetID)
+                string query = $@"
+            SELECT p.*, m.*
+            FROM Patient p
+            LEFT JOIN MonitoringSheet m ON p.PatientID = m.PatientID
+            WHERE m.SheetID = {selectedSheetId}";
+
+                // Giả sử DataProvider.Instance.ExecuteQuery là hàm truy vấn DB
+                dtReportData = DataProvider.Instance.ExecuteQuery(query);
+
+                if (dtReportData == null || dtReportData.Rows.Count == 0)
+                {
+                    MessageBox.Show("Không lấy được dữ liệu chi tiết cho phiếu theo dõi này.", "Lỗi Truy vấn", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
                 // 3. TẠO REPORT và GÁN DỮ LIỆU
                 CrystalReport1 report = new CrystalReport1();
                 report.SetDataSource(dtReportData);
 
-                // ✨ THAY THẾ LỆNH MỞ FORM BẰNG LỆNH EXPORT ✨
-                ExportReportToExcel(report); // Gọi hàm xuất Excel
-
-                // Bỏ các dòng mở Form fFormReport cũ:
-                // fFormReport frmBaoCao = new fFormReport(report); 
-                // frmBaoCao.ShowDialog();
+                // 4. Gọi hàm xuất Excel
+                ExportReportToPDF(report);
             }
             catch (Exception ex)
             {
-                // ... (Thông báo lỗi)
+                MessageBox.Show($"Lỗi xử lý báo cáo: {ex.Message}.\nLỗi thường do:\n1. Tên cột 'SheetID' không tồn tại trong DataGridView.\n2. Lỗi cấu hình Crystal Report (CrystalReport1).", "Lỗi Report", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }
