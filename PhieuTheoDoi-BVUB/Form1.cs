@@ -56,7 +56,7 @@ namespace BVUB_PhieuTheoDoi
                 // Truy vấn JOIN: ĐÃ SỬA LỖI TÊN CỘT DÙNG 'MS.ThoiGianTao'
                 string query = @"
                    SELECT
-    P.PatientID, P.MaBenhNhan, P.HoTen, P.Tuoi, P.Phong, P.Giuong, P.ChanDoan, P.TienSuDiUng,
+    P.PatientID, P.MaBenhNhan, P.HoTen, P.Tuoi, P.Phong, P.Giuong, P.ChanDoan, P.TienSuDiUng, P.GioiTinh,
     MS.SheetID, MS.ThoiGianTao,
     MS.SinhTon_TanSoTho, MS.SinhTon_HuyetAp, MS.ToanTrang_TriGiac, MS.SinhTon_Mach, MS.SinhTon_HuyetAp,
 	MS.SinhTon_NhietDo, MS.SinhTon_SpO2, MS.SinhTon_TanSoTho, MS.CSCT_CanNang, MS.CSCT_ChieuCao, MS.CSCT_BMI,
@@ -216,6 +216,7 @@ ORDER BY P.MaBenhNhan, MS.ThoiGianTao DESC";
                 txtTuoi.Text = selectedRow.Cells["Tuoi"].Value?.ToString() ?? string.Empty;
                 txtPhong.Text = selectedRow.Cells["Phong"].Value?.ToString() ?? string.Empty;
                 txtGiuong.Text = selectedRow.Cells["Giuong"].Value?.ToString() ?? string.Empty;
+                txtGioiTinh.Text = selectedRow.Cells["GioiTinh"].Value?.ToString() ?? string.Empty;
                 txtChanDoan.Text = selectedRow.Cells["ChanDoan"].Value?.ToString() ?? string.Empty;
 
                 // Xử lý Checkbox Dị ứng
@@ -259,6 +260,7 @@ ORDER BY P.MaBenhNhan, MS.ThoiGianTao DESC";
             if (txtTuoi != null) txtTuoi.Text = string.Empty;
             if (txtPhong != null) txtPhong.Text = string.Empty;
             if (txtGiuong != null) txtGiuong.Text = string.Empty;
+            if (txtGioiTinh != null) txtGioiTinh.Text = string.Empty;
             if (txtChanDoan != null) txtChanDoan.Text = string.Empty;
 
             if (rtbChanDoanDD != null) rtbChanDoanDD.Text = string.Empty;
@@ -314,6 +316,7 @@ ORDER BY P.MaBenhNhan, MS.ThoiGianTao DESC";
             if (txtTuoi != null) txtTuoi.ReadOnly = readOnly;
             if (txtPhong != null) txtPhong.ReadOnly = readOnly;
             if (txtGiuong != null) txtGiuong.ReadOnly = readOnly;
+            if (txtGioiTinh != null) txtGioiTinh.ReadOnly = readOnly;
             if (txtChanDoan != null) txtChanDoan.ReadOnly = readOnly;
             if (txtTienSuDiUng != null) txtTienSuDiUng.ReadOnly = readOnly;
 
@@ -327,13 +330,13 @@ ORDER BY P.MaBenhNhan, MS.ThoiGianTao DESC";
         }
         #endregion
 
-        private void btnAddPatient_Click_1(object sender, EventArgs e)
+        private void btnAddPatient_Click(object sender, EventArgs e)
         {
             fFormAddPatient frmAddPatient = new fFormAddPatient();
             frmAddPatient.Show();
         }
 
-        private void btnUpdatePatient_Click_1(object sender, EventArgs e)
+        private void btnUpdatePatient_Click(object sender, EventArgs e)
         {
             if (dgvTheoDoi.SelectedRows.Count == 0)
             {
@@ -590,6 +593,12 @@ ORDER BY P.MaBenhNhan, MS.ThoiGianTao DESC";
             {
                 MessageBox.Show($"Lỗi xử lý báo cáo: {ex.Message}.\nLỗi thường do:\n1. Tên cột 'SheetID' không tồn tại trong DataGridView.\n2. Lỗi cấu hình Crystal Report (CrystalReport1).", "Lỗi Report", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void btnAddPatient_Click_1(object sender, EventArgs e)
+        {
+            fFormAddPatient frmAddPatient = new fFormAddPatient();
+            frmAddPatient.Show();
         }
     }
 }

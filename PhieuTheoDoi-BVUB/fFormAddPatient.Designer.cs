@@ -19,6 +19,9 @@
         private System.Windows.Forms.Label labelMaBN;
         private System.Windows.Forms.Label labelHoTen;
         private System.Windows.Forms.Label labelTuoi;
+        private System.Windows.Forms.Label labelGioiTinh;
+        private System.Windows.Forms.RadioButton rdbNam;
+        private System.Windows.Forms.RadioButton rdbNu;
         private System.Windows.Forms.Label labelPhong;
         private System.Windows.Forms.Label labelGiuong;
         private System.Windows.Forms.Label labelChanDoan;
@@ -175,6 +178,9 @@
             this.labelPhong = new System.Windows.Forms.Label();
             this.txtGiuong = new System.Windows.Forms.TextBox();
             this.labelGiuong = new System.Windows.Forms.Label();
+            this.labelGioiTinh = new System.Windows.Forms.Label();
+            this.rdbNam = new System.Windows.Forms.RadioButton();
+            this.rdbNu = new System.Windows.Forms.RadioButton();
             this.txtChanDoan = new System.Windows.Forms.TextBox();
             this.labelChanDoan = new System.Windows.Forms.Label();
             this.labelTienSu = new System.Windows.Forms.Label();
@@ -342,6 +348,9 @@
             this.groupBox1.Controls.Add(this.labelHoTen);
             this.groupBox1.Controls.Add(this.lblMaBenhNhanValue);
             this.groupBox1.Controls.Add(this.labelMaBN);
+            this.groupBox1.Controls.Add(this.labelGioiTinh);
+            this.groupBox1.Controls.Add(this.rdbNam);
+            this.groupBox1.Controls.Add(this.rdbNu);
             this.groupBox1.Location = new System.Drawing.Point(12, 12);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(926, 200);
@@ -364,6 +373,11 @@
 
             this.labelGiuong.AutoSize = true; this.labelGiuong.Location = new System.Drawing.Point(300, 70); this.labelGiuong.Text = "Giường:";
             this.txtGiuong.Location = new System.Drawing.Point(410, 67); this.txtGiuong.Name = "txtGiuong"; this.txtGiuong.Size = new System.Drawing.Size(100, 22);
+
+            this.labelGioiTinh.AutoSize = true; this.labelGioiTinh.Location = new System.Drawing.Point(550, 70); this.labelGioiTinh.Text = "Giới Tính:";
+
+            this.rdbNam.AutoSize = true; this.rdbNam.Location = new System.Drawing.Point(640, 70); this.rdbNam.Name = "rdbNam"; this.rdbNam.Text = "Nam"; this.rdbNam.Checked = true; // Mặc định chọn Nam
+            this.rdbNu.AutoSize = true; this.rdbNu.Location = new System.Drawing.Point(710, 70); this.rdbNu.Name = "rdbNu"; this.rdbNu.Text = "Nữ";
 
             this.labelChanDoan.AutoSize = true; this.labelChanDoan.Location = new System.Drawing.Point(20, 110); this.labelChanDoan.Text = "Chẩn đoán:";
             this.txtChanDoan.Location = new System.Drawing.Point(130, 107); this.txtChanDoan.Name = "txtChanDoan"; this.txtChanDoan.Size = new System.Drawing.Size(780, 22);
@@ -659,8 +673,7 @@
             this.tabNhanDinhKhac.ResumeLayout(false); this.tabNhanDinhKhac.PerformLayout();
             this.tabChanDoanCanThiep.ResumeLayout(false); this.tabChanDoanCanThiep.PerformLayout();
             this.ResumeLayout(false);
-        }
-
+        }         
         #endregion
     }
 }

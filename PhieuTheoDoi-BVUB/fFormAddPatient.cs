@@ -222,27 +222,24 @@ namespace BVUB_PhieuTheoDoi
                     // Nếu bệnh nhân đã tồn tại, lấy ID và UPDATE thông tin hành chính
                     patientId = Convert.ToInt32(existingId);
                     string patientUpdateSql = $@"
-                        UPDATE {PatientTable} SET 
-                        HoTen = {Quote(formData["HoTen"])}, 
-                        Tuoi = {Quote(formData["Tuoi"])}, 
-                        Phong = {Quote(formData["Phong"])}, 
-                        Giuong = {Quote(formData["Giuong"])}, 
-                        ChanDoan = {Quote(formData["ChanDoan"])}, 
-                        TienSuDiUng = {Quote(formData["ChiTietDiUng"])}
-                        WHERE PatientID = {patientId}";
+    UPDATE {PatientTable} SET 
+        HoTen = {Quote(formData["HoTen"])}, 
+        GioiTinh = {Quote(formData["GioiTinh"])}, -- THÊM DÒNG NÀY
+        Tuoi = {Quote(formData["Tuoi"])}, 
+        Phong = {Quote(formData["Phong"])}, 
+        Giuong = {Quote(formData["Giuong"])}, 
+        ChanDoan = {Quote(formData["ChanDoan"])}, 
+        TienSuDiUng = {Quote(formData["ChiTietDiUng"])} 
+    WHERE PatientID = {patientId}";
                     DataProvider.Instance.ExecuteNonQuery(patientUpdateSql);
                 }
                 else
                 {
                     // Nếu bệnh nhân chưa tồn tại, INSERT mới
                     string patientInsertSql = $@"
-                        INSERT INTO {PatientTable} 
-                        (MaBenhNhan, HoTen, Tuoi, Phong, Giuong, ChanDoan, TienSuDiUng)
-                        VALUES 
-                        ({Quote(formData["MaBenhNhan"])}, {Quote(formData["HoTen"])}, {Quote(formData["Tuoi"])}, 
-                         {Quote(formData["Phong"])}, {Quote(formData["Giuong"])}, {Quote(formData["ChanDoan"])}, 
-                         {Quote(formData["ChiTietDiUng"])});
-                        SELECT SCOPE_IDENTITY();";
+    INSERT INTO {PatientTable} (MaBenhNhan, HoTen, GioiTinh, Tuoi, Phong, Giuong, ChanDoan, TienSuDiUng) -- THÊM CỘT GioiTinh
+    VALUES ({Quote(formData["MaBenhNhan"])}, {Quote(formData["HoTen"])}, {Quote(formData["GioiTinh"])}, {Quote(formData["Tuoi"])}, {Quote(formData["Phong"])}, {Quote(formData["Giuong"])}, {Quote(formData["ChanDoan"])}, {Quote(formData["ChiTietDiUng"])}); -- THÊM GIÁ TRỊ GioiTinh
+    SELECT SCOPE_IDENTITY();";
 
                     object idResult = DataProvider.Instance.ExecuteScalar(patientInsertSql);
                     if (idResult == null || idResult == DBNull.Value || !int.TryParse(idResult.ToString(), out patientId))
@@ -331,6 +328,7 @@ namespace BVUB_PhieuTheoDoi
             allFormData["Tuoi"] = txtTuoi.Text;
             allFormData["Phong"] = txtPhong.Text;
             allFormData["Giuong"] = txtGiuong.Text;
+            allFormData["GioiTinh"] = rdbNam.Checked ? "Nam" : (rdbNu.Checked ? "Nữ" : "NULL");
             allFormData["ChanDoan"] = txtChanDoan.Text;
             allFormData["CoDiUng"] = chkDiUngCo.Checked ? "Có" : "Không";
             allFormData["ChiTietDiUng"] = txtTienSuDiUng.Text;

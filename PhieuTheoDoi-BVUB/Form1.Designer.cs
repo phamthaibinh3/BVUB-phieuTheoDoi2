@@ -38,6 +38,8 @@ namespace BVUB_PhieuTheoDoi
             this.txtTuoi = new System.Windows.Forms.TextBox();
             this.txtPhong = new System.Windows.Forms.TextBox();
             this.txtGiuong = new System.Windows.Forms.TextBox();
+            this.lblGioiTinh = new System.Windows.Forms.Label();
+            this.txtGioiTinh = new System.Windows.Forms.TextBox();
             this.txtChanDoan = new System.Windows.Forms.TextBox();
             this.txtTienSuDiUng = new System.Windows.Forms.TextBox();
             this.chkDiUngCo = new System.Windows.Forms.CheckBox();
@@ -100,7 +102,7 @@ namespace BVUB_PhieuTheoDoi
             // 
             // txtTuoi
             // 
-            this.txtTuoi.Location = new System.Drawing.Point(620, 20);
+            this.txtTuoi.Location = new System.Drawing.Point(621, 20);
             this.txtTuoi.Name = "txtTuoi";
             this.txtTuoi.ReadOnly = true;
             this.txtTuoi.Size = new System.Drawing.Size(50, 20);
@@ -121,6 +123,20 @@ namespace BVUB_PhieuTheoDoi
             this.txtGiuong.ReadOnly = true;
             this.txtGiuong.Size = new System.Drawing.Size(50, 20);
             this.txtGiuong.TabIndex = 5;
+
+            this.lblGioiTinh.AutoSize = true;
+            this.lblGioiTinh.Location = new System.Drawing.Point(700, 50);
+            this.lblGioiTinh.Name = "lblGioiTinh";
+            this.lblGioiTinh.Size = new System.Drawing.Size(65, 17);
+            this.lblGioiTinh.Text = "Giới Tính:";
+
+            // TextBox
+            this.txtGioiTinh.Location = new System.Drawing.Point(770, 47); // Sát label
+            this.txtGioiTinh.Name = "txtGioiTinh";
+            this.txtGioiTinh.Size = new System.Drawing.Size(80, 22);
+            this.txtGioiTinh.ReadOnly = true; // Là trường chỉ để xem
+            this.txtGioiTinh.BackColor = System.Drawing.SystemColors.Window;
+
             // 
             // txtChanDoan
             // 
@@ -186,6 +202,7 @@ namespace BVUB_PhieuTheoDoi
             this.btnAddPatient.TabIndex = 12;
             this.btnAddPatient.Text = "Thêm Bệnh Nhân";
             this.btnAddPatient.UseVisualStyleBackColor = true;
+            this.btnAddPatient.Click += new System.EventHandler(this.btnAddPatient_Click_1);
             // 
             // btnUpdatePatient
             // 
@@ -195,6 +212,7 @@ namespace BVUB_PhieuTheoDoi
             this.btnUpdatePatient.TabIndex = 13;
             this.btnUpdatePatient.Text = "Sửa Phiếu Theo Dõi";
             this.btnUpdatePatient.UseVisualStyleBackColor = true;
+            this.btnUpdatePatient.Click += new System.EventHandler(this.btnUpdatePatient_Click);
             // 
             // btnResetColumns
             // 
@@ -296,6 +314,8 @@ namespace BVUB_PhieuTheoDoi
             this.groupBoxPatientInfo.Controls.Add(this.txtTuoi);
             this.groupBoxPatientInfo.Controls.Add(this.txtPhong);
             this.groupBoxPatientInfo.Controls.Add(this.txtGiuong);
+            this.groupBoxPatientInfo.Controls.Add(this.lblGioiTinh);
+            this.groupBoxPatientInfo.Controls.Add(this.txtGioiTinh);
             this.groupBoxPatientInfo.Controls.Add(this.txtChanDoan);
             this.groupBoxPatientInfo.Controls.Add(this.txtTienSuDiUng);
             this.groupBoxPatientInfo.Controls.Add(this.chkDiUngCo);
@@ -385,6 +405,8 @@ namespace BVUB_PhieuTheoDoi
         private System.Windows.Forms.Label lblTuoi;
         private System.Windows.Forms.Label lblPhong;
         private System.Windows.Forms.Label lblGiuong;
+        private System.Windows.Forms.Label lblGioiTinh;
+        private System.Windows.Forms.TextBox txtGioiTinh;
         private System.Windows.Forms.Label lblChanDoan;
         private System.Windows.Forms.Label lblTienSuDiUng;
         private System.Windows.Forms.Label lblChanDoanHeader;
