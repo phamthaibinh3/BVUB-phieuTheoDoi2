@@ -16,12 +16,19 @@ namespace BVUB_PhieuTheoDoi
         private const string PatientTable = "Patient";
         private const string MonitoringSheetTable = "MonitoringSheet";
 
+        // Ghi chú: Các controls (cboKhoa, rdbNam, rdbNu, v.v...) được giả định 
+        // đã được khai báo trong fFormAddPatient.Designer.cs
+
         // =========================================================
         //                 CONSTRUCTOR & KHỞI TẠO
         // =========================================================
         public fFormAddPatient()
         {
             InitializeComponent();
+
+            // 1. Tải dữ liệu Khoa
+            LoadKhoaData();
+
             SetupEventHandlers();
             txtTienSuDiUng.Enabled = chkDiUngCo.Checked;
 
@@ -51,11 +58,42 @@ namespace BVUB_PhieuTheoDoi
         }
 
         // =========================================================
+        //                 LOGIC TẢI DỮ LIỆU KHOA (BỔ SUNG)
+        // =========================================================
+        private void LoadKhoaData()
+        {
+            try
+            {
+                // Giả định bạn đã tạo KhoaDAO.cs như hướng dẫn trước
+                string query = "SELECT KhoaID, TenKhoa FROM KHOA ORDER BY TenKhoa";
+                DataTable dtKhoa = DataProvider.Instance.ExecuteQuery(query);
+
+                // Thiết lập ComboBox
+                if (cboKhoa != null) // Kiểm tra control có tồn tại không
+                {
+                    cboKhoa.DataSource = dtKhoa;
+                    cboKhoa.DisplayMember = "TenKhoa";
+                    cboKhoa.ValueMember = "KhoaID";
+
+                    if (cboKhoa.Items.Count > 0)
+                    {
+                        cboKhoa.SelectedIndex = 0;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lỗi khi tải danh sách Khoa: " + ex.Message, "Lỗi Tải Dữ Liệu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // =========================================================
         //                 HÀM HỖ TRỢ & UI LOGIC
         // =========================================================
 
         private string GenerateNewPatientId()
         {
+            // Tạm thời tạo mã giả định.
             return "BN" + DateTime.Now.ToString("yyMMddHHmmss");
         }
 
@@ -87,6 +125,7 @@ namespace BVUB_PhieuTheoDoi
 
         private void CalculateBMI(object sender, EventArgs e)
         {
+            // Sử dụng CultureInfo.InvariantCulture để đảm bảo Parse được cả dấu . và ,
             if (double.TryParse(txtCanNang.Text.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out double canNang) &&
                 double.TryParse(txtChieuCao.Text.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out double chieuCao) &&
                 chieuCao > 0)
@@ -112,11 +151,13 @@ namespace BVUB_PhieuTheoDoi
 
         private void TextBox_KeyPress_DecimalOnly(object sender, KeyPressEventArgs e)
         {
+            // Cho phép số, phím điều khiển, và dấu chấm/phẩy
             if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && (e.KeyChar != '.') && (e.KeyChar != ','))
             {
                 e.Handled = true;
             }
 
+            // Chỉ cho phép một dấu chấm hoặc phẩy
             if ((e.KeyChar == '.' || e.KeyChar == ',') && ((sender as TextBox).Text.Contains(".") || (sender as TextBox).Text.Contains(",")))
             {
                 e.Handled = true;
@@ -126,6 +167,7 @@ namespace BVUB_PhieuTheoDoi
         // Hàm Helper để xử lý các giá trị String (thêm dấu nháy đơn và escape nháy đơn)
         private string Quote(string value)
         {
+            // Nếu rỗng hoặc null, trả về NULL (dạng SQL)
             if (string.IsNullOrEmpty(value)) return "NULL";
             // Sử dụng N'' để hỗ trợ Unicode (NVARCHAR)
             return $"N'{value.Replace("'", "''")}'";
@@ -134,8 +176,10 @@ namespace BVUB_PhieuTheoDoi
         // Hàm Helper để xử lý các giá trị số (không bọc trong nháy đơn)
         private string Numeric(string value)
         {
+            // Chấp nhận dấu phẩy hoặc chấm thập phân
             if (double.TryParse(value.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out double result))
             {
+                // Trả về số đã định dạng theo chuẩn SQL (dấu chấm)
                 return result.ToString(CultureInfo.InvariantCulture);
             }
             return "NULL";
@@ -153,12 +197,13 @@ namespace BVUB_PhieuTheoDoi
             try
             {
                 // 1. Lấy PatientID từ MaBenhNhan
+                // Lưu ý: Sử dụng Quote() để bảo vệ chuỗi MaBenhNhan
                 string getPatientIdQuery = $"SELECT PatientID FROM {PatientTable} WHERE MaBenhNhan = {Quote(maBenhNhan)}";
                 object idResult = DataProvider.Instance.ExecuteScalar(getPatientIdQuery);
 
                 if (idResult == null || idResult == DBNull.Value)
                 {
-                    // dgvMonitorings.DataSource = null; // Nếu chưa có DataGridView, bỏ qua
+                    // Nếu chưa có DataGridView, bỏ qua
                     return;
                 }
 
@@ -189,8 +234,6 @@ namespace BVUB_PhieuTheoDoi
                 // *** GÁN DỮ LIỆU CHO DataGridView ***
                 // dgvMonitorings.DataSource = data; 
 
-                // Tùy chỉnh hiển thị cột nếu cần thiết ở đây
-
             }
             catch (Exception ex)
             {
@@ -199,7 +242,7 @@ namespace BVUB_PhieuTheoDoi
         }
 
         // =========================================================
-        //                 LOGIC LƯU TRỮ VÀO DATABASE
+        //                 LOGIC LƯU TRỮ VÀO DATABASE (CHỈNH SỬA)
         // =========================================================
 
         private bool SavePatientRecordInternal(Dictionary<string, string> formData)
@@ -217,6 +260,11 @@ namespace BVUB_PhieuTheoDoi
                 string checkSql = $"SELECT PatientID FROM {PatientTable} WHERE MaBenhNhan = {Quote(formData["MaBenhNhan"])}";
                 object existingId = DataProvider.Instance.ExecuteScalar(checkSql);
 
+                // Lấy KhoaID
+                string khoaID = (cboKhoa.SelectedValue != null && cboKhoa.SelectedValue != DBNull.Value)
+                                ? Quote(cboKhoa.SelectedValue.ToString())
+                                : "NULL";
+
                 if (existingId != null && existingId != DBNull.Value)
                 {
                     // Nếu bệnh nhân đã tồn tại, lấy ID và UPDATE thông tin hành chính
@@ -224,12 +272,13 @@ namespace BVUB_PhieuTheoDoi
                     string patientUpdateSql = $@"
     UPDATE {PatientTable} SET 
         HoTen = {Quote(formData["HoTen"])}, 
-        GioiTinh = {Quote(formData["GioiTinh"])}, -- THÊM DÒNG NÀY
-        Tuoi = {Quote(formData["Tuoi"])}, 
+        GioiTinh = {Quote(formData["GioiTinh"])},
+        Tuoi = {Numeric(formData["Tuoi"])}, 
         Phong = {Quote(formData["Phong"])}, 
         Giuong = {Quote(formData["Giuong"])}, 
         ChanDoan = {Quote(formData["ChanDoan"])}, 
-        TienSuDiUng = {Quote(formData["ChiTietDiUng"])} 
+        TienSuDiUng = {Quote(formData["ChiTietDiUng"])},
+        KhoaID = {khoaID} 
     WHERE PatientID = {patientId}";
                     DataProvider.Instance.ExecuteNonQuery(patientUpdateSql);
                 }
@@ -237,8 +286,8 @@ namespace BVUB_PhieuTheoDoi
                 {
                     // Nếu bệnh nhân chưa tồn tại, INSERT mới
                     string patientInsertSql = $@"
-    INSERT INTO {PatientTable} (MaBenhNhan, HoTen, GioiTinh, Tuoi, Phong, Giuong, ChanDoan, TienSuDiUng) -- THÊM CỘT GioiTinh
-    VALUES ({Quote(formData["MaBenhNhan"])}, {Quote(formData["HoTen"])}, {Quote(formData["GioiTinh"])}, {Quote(formData["Tuoi"])}, {Quote(formData["Phong"])}, {Quote(formData["Giuong"])}, {Quote(formData["ChanDoan"])}, {Quote(formData["ChiTietDiUng"])}); -- THÊM GIÁ TRỊ GioiTinh
+    INSERT INTO {PatientTable} (MaBenhNhan, HoTen, GioiTinh, Tuoi, Phong, Giuong, ChanDoan, TienSuDiUng, KhoaID)
+    VALUES ({Quote(formData["MaBenhNhan"])}, {Quote(formData["HoTen"])}, {Quote(formData["GioiTinh"])}, {Numeric(formData["Tuoi"])}, {Quote(formData["Phong"])}, {Quote(formData["Giuong"])}, {Quote(formData["ChanDoan"])}, {Quote(formData["ChiTietDiUng"])}, {khoaID});
     SELECT SCOPE_IDENTITY();";
 
                     object idResult = DataProvider.Instance.ExecuteScalar(patientInsertSql);
@@ -249,9 +298,10 @@ namespace BVUB_PhieuTheoDoi
                 }
 
                 // B. INSERT VÀO BẢNG MonitoringSheet (Phiếu theo dõi mới)
+                // Sử dụng các hàm Quote() và Numeric() đã định nghĩa để đảm bảo giá trị.
                 string monitoringInsertSql = $@"
                     INSERT INTO {MonitoringSheetTable} 
-                    (PatientID, 
+                    (PatientID, ThoiGianTao,
                      ToanTrang_TriGiac, ToanTrang_DaNiem, ToanTrang_Phu,
                      SinhTon_Mach, SinhTon_HuyetAp, SinhTon_NhietDo, SinhTon_SpO2, SinhTon_TanSoTho,
                      CSCT_CanNang, CSCT_ChieuCao, CSCT_BMI,
@@ -265,15 +315,15 @@ namespace BVUB_PhieuTheoDoi
                      NDK_VetThuongLoet, NDK_NhanDinhKhac, NDK_TheoDoiNhapXuat,
                      ChanDoanDieuDuong, CanThiepDieuDuong)
                     VALUES 
-                    ({patientId},
+                    ({patientId}, GETDATE(),
                      {Quote(formData["TriGiac"])}, {Quote(formData["DaNiem"])}, {Quote(formData["Phu"])},
-                     {Quote(formData["Mach"])}, {Quote(formData["HuyetAp"])}, {Quote(formData["NhietDo"])}, {Quote(formData["SpO2"])}, {Quote(formData["TanSoTho"])},
-                     {Quote(formData["CanNang"])}, {Quote(formData["ChieuCao"])}, {Quote(formData["BMI"])},
+                     {Numeric(formData["Mach"])}, {Quote(formData["HuyetAp"])}, {Numeric(formData["NhietDo"])}, {Numeric(formData["SpO2"])}, {Numeric(formData["TanSoTho"])},
+                     {Numeric(formData["CanNang"])}, {Numeric(formData["ChieuCao"])}, {Numeric(formData["BMI"])},
                      {Quote(formData["TuanHoanTinhChatMach"])}, {Quote(formData["TuanHoanDauHieuKhac"])},
-                     {Quote(formData["HoHapTuTho"])}, {Quote(formData["HoHapCheDoTho"])}, {Quote(formData["HoHapDungTichVT"])}, {Quote(formData["HoHapApLucPS"])}, {Quote(formData["HoHapApLucPEEP"])}, {Quote(formData["HoHapTanSoThoMay"])}, {Quote(formData["HoHapFIO2"])},
+                     {Quote(formData["HoHapTuTho"])}, {Quote(formData["HoHapCheDoTho"])}, {Quote(formData["HoHapDungTichVT"])}, {Quote(formData["HoHapApLucPS"])}, {Quote(formData["HoHapApLucPEEP"])}, {Numeric(formData["HoHapTanSoThoMay"])}, {Numeric(formData["HoHapFIO2"])},
                      {Quote(formData["THTinhTrangBung"])}, {Quote(formData["THRoiLoanMuoiNuoc"])}, {Quote(formData["THDayBung"])}, {Quote(formData["THNon"])}, {Quote(formData["THNhuDongRuot"])}, {Quote(formData["THDaiTien"])},
                      {Quote(formData["DDBieuHienHauMon"])}, {Quote(formData["DDCheDoAn"])}, {Quote(formData["DDTinhTrangAn"])},
-                     {Quote(formData["TNTieuTien"])}, {Quote(formData["TNNuocTieuMauSac"])}, {Quote(formData["TNNuocTieuSoLuong"])}, {Quote(formData["TNTieuRatBuot"])}, {Quote(formData["TNBoPhanSinhDuc"])},
+                     {Quote(formData["TNTieuTien"])}, {Quote(formData["TNNuocTieuMauSac"])}, {Numeric(formData["TNNuocTieuSoLuong"])}, {Quote(formData["TNTieuRatBuot"])}, {Quote(formData["TNBoPhanSinhDuc"])},
                      {Quote(formData["TKLoiNoi"])}, {Quote(formData["TKYeuLiet"])}, {Quote(formData["TKRoiLoanVanDongKhac"])},
                      {Quote(formData["CXKGiacNgu"])}, {Quote(formData["CXKVanDong"])}, {Quote(formData["CXKKhac"])},
                      {Quote(formData["NDKVetThuongLoet"])}, {Quote(formData["NDKNhanDinhKhac"])}, {Quote(formData["NDKTheoDoiNhapXuat"])},
@@ -318,6 +368,13 @@ namespace BVUB_PhieuTheoDoi
                 txtTuoi.Focus();
                 return;
             }
+            if (cboKhoa.SelectedValue == null || cboKhoa.SelectedValue == DBNull.Value)
+            {
+                MessageBox.Show("Vui lòng chọn Khoa điều trị.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cboKhoa.Focus();
+                return;
+            }
+
 
             // 2. THU THẬP DỮ LIỆU
             Dictionary<string, string> allFormData = new Dictionary<string, string>();
@@ -328,10 +385,11 @@ namespace BVUB_PhieuTheoDoi
             allFormData["Tuoi"] = txtTuoi.Text;
             allFormData["Phong"] = txtPhong.Text;
             allFormData["Giuong"] = txtGiuong.Text;
-            allFormData["GioiTinh"] = rdbNam.Checked ? "Nam" : (rdbNu.Checked ? "Nữ" : "NULL");
+            allFormData["GioiTinh"] = rdbNam.Checked ? "Nam" : (rdbNu.Checked ? "Nữ" : "Khác");
             allFormData["ChanDoan"] = txtChanDoan.Text;
             allFormData["CoDiUng"] = chkDiUngCo.Checked ? "Có" : "Không";
             allFormData["ChiTietDiUng"] = txtTienSuDiUng.Text;
+            // KhoaID được lấy trực tiếp trong SavePatientRecordInternal
 
             // --- 1. TOÀN TRẠNG ---
             allFormData["TriGiac"] = txtTriGiac.Text;

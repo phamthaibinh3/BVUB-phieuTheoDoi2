@@ -25,6 +25,8 @@
         private System.Windows.Forms.Label labelPhong;
         private System.Windows.Forms.Label labelGiuong;
         private System.Windows.Forms.Label labelChanDoan;
+        private System.Windows.Forms.Label labelKhoa;
+        private System.Windows.Forms.ComboBox cboKhoa;
         private System.Windows.Forms.Label labelTienSu;
         private System.Windows.Forms.CheckBox chkDiUngCo;
         private System.Windows.Forms.CheckBox chkDiUngKhong;
@@ -188,6 +190,31 @@
             this.chkDiUngKhong = new System.Windows.Forms.CheckBox();
             this.txtTienSuDiUng = new System.Windows.Forms.TextBox();
             this.tabControlMonitoring = new System.Windows.Forms.TabControl();
+
+            // 
+            // labelKhoa
+            // 
+            this.labelKhoa = new System.Windows.Forms.Label();
+            this.labelKhoa.AutoSize = true;
+            this.labelKhoa.Location = new System.Drawing.Point(50, 100); // Thay đổi vị trí nếu cần
+            this.labelKhoa.Name = "labelKhoa";
+            this.labelKhoa.Size = new System.Drawing.Size(43, 17);
+            this.labelKhoa.TabIndex = 99; // Thay đổi TabIndex
+            this.labelKhoa.Text = "Khoa:";
+            // 
+            // cboKhoa
+            // 
+            this.cboKhoa = new System.Windows.Forms.ComboBox();
+            this.cboKhoa.FormattingEnabled = true;
+            this.cboKhoa.Location = new System.Drawing.Point(150, 97); // Thay đổi vị trí nếu cần
+            this.cboKhoa.Name = "cboKhoa";
+            this.cboKhoa.Size = new System.Drawing.Size(180, 24);
+            this.cboKhoa.TabIndex = 100; // Thay đổi TabIndex
+
+            // Thêm controls vào GroupBox (Giả sử GroupBox1 chứa thông tin hành chính)
+            // Trong phần this.groupBox1.SuspendLayout();
+            this.groupBox1.Controls.Add(this.cboKhoa);
+            this.groupBox1.Controls.Add(this.labelKhoa);
 
             // Khởi tạo các Tab Page
             this.tabToanTrang = new System.Windows.Forms.TabPage();

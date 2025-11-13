@@ -3,20 +3,28 @@
   "WorkspaceRootPath": "D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\phieutheodoi-bvub\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|solutionrelative:phieutheodoi-bvub\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\phieutheodoi-bvub\\fformaddpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|solutionrelative:phieutheodoi-bvub\\fformaddpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|d:\\th\u00E1i b\u00ECnh\\c#\\phieutheodoi-bvub\\phieutheodoi-bvub\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|solutionrelative:phieutheodoi-bvub\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|d:\\th\u00E1i b\u00ECnh\\c#\\phieutheodoi-bvub\\phieutheodoi-bvub\\fformaddpatient.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|solutionrelative:phieutheodoi-bvub\\fformaddpatient.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|d:\\th\u00E1i b\u00ECnh\\c#\\phieutheodoi-bvub\\phieutheodoi-bvub\\fformaddpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|solutionrelative:phieutheodoi-bvub\\fformaddpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\phieutheodoi-bvub\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|solutionrelative:phieutheodoi-bvub\\form1.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\phieutheodoi-bvub\\fformaddpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|solutionrelative:phieutheodoi-bvub\\fformaddpatient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\phieutheodoi-bvub\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|solutionrelative:phieutheodoi-bvub\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\phieutheodoi-bvub\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BB778542-93E7-45E8-B1B1-D828B1D897F8}|PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB.csproj|solutionrelative:phieutheodoi-bvub\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,11 +34,36 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "fFormAddPatient.Designer.cs",
+              "DocumentMoniker": "D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB\\fFormAddPatient.Designer.cs",
+              "RelativeDocumentMoniker": "PhieuTheoDoi-BVUB\\fFormAddPatient.Designer.cs",
+              "ToolTip": "D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB\\fFormAddPatient.Designer.cs",
+              "RelativeToolTip": "PhieuTheoDoi-BVUB\\fFormAddPatient.Designer.cs",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAqwIMCAABoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-13T07:01:01.18Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "fFormAddPatient.cs [Design]",
+              "DocumentMoniker": "D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB\\fFormAddPatient.cs",
+              "RelativeDocumentMoniker": "PhieuTheoDoi-BVUB\\fFormAddPatient.cs",
+              "ToolTip": "D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB\\fFormAddPatient.cs [Design]",
+              "RelativeToolTip": "PhieuTheoDoi-BVUB\\fFormAddPatient.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-13T06:58:40.587Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Form1.Designer.cs",
               "DocumentMoniker": "D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB\\Form1.Designer.cs",
               "RelativeDocumentMoniker": "PhieuTheoDoi-BVUB\\Form1.Designer.cs",
@@ -43,7 +76,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "Form1.cs",
               "DocumentMoniker": "D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB\\Form1.cs",
               "RelativeDocumentMoniker": "PhieuTheoDoi-BVUB\\Form1.cs",
@@ -56,7 +89,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "Form1.cs [Design]",
               "DocumentMoniker": "D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB\\Form1.cs",
               "RelativeDocumentMoniker": "PhieuTheoDoi-BVUB\\Form1.cs",
@@ -68,15 +101,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
               "Title": "fFormAddPatient.cs",
               "DocumentMoniker": "D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB\\fFormAddPatient.cs",
               "RelativeDocumentMoniker": "PhieuTheoDoi-BVUB\\fFormAddPatient.cs",
               "ToolTip": "D:\\Th\u00E1i B\u00ECnh\\C#\\PhieuTheoDoi-BVUB\\PhieuTheoDoi-BVUB\\fFormAddPatient.cs",
               "RelativeToolTip": "PhieuTheoDoi-BVUB\\fFormAddPatient.cs",
-              "ViewState": "AgIAANcAAAAAAAAAAAAjwPMAAABcAAAAAAAAAA==",
+              "ViewState": "AgIAAA4BAAAAAAAAAAAAAH0BAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-12T07:19:27.911Z"
+              "WhenOpened": "2025-11-12T07:19:27.911Z",
+              "EditorCaption": ""
             }
           ]
         }
